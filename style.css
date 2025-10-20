@@ -1,0 +1,155 @@
+/* Base and Mobile Styles */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #78afe6;
+}
+header {
+    background: #a39595;
+    color: rgb(31, 27, 27);
+    padding: 60px 25px;
+}
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex-wrap: wrap; /* Allows nav links to wrap on small screens */
+}
+header a {
+    color: rgb(12, 1, 1);
+    text-decoration: none;
+    margin-left: 15px;
+}
+main {
+    padding: 60px 25px;;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Gallery Grid Styles (The Flexibility) */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+.gallery-item {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    box-sizing: border-box;
+    width: 100%; /* Default: Full width on mobile */
+    border-radius: 5px;
+}
+.gallery-item img {
+    width: 100%;
+    max-width: 100%;
+    height: auto; 
+    display: block;
+    margin-bottom: 10px;
+    background-color: #ccc; 
+}
+
+/* DESKTOP/TABLET FLEXIBILITY (using Media Query) */
+@media (min-width: 600px) {
+    /* Two-column layout: items take up 50% of the space */
+    .two-col {
+        width: calc(50% - 10px); 
+    }
+    /* Three-column layout: items take up 33.3% of the space */
+    .three-col {
+        width: calc(33.333% - 14px);
+    }
+}
+
+/* Form and Footer Styles */
+.contact-form {
+    max-width: 500px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.contact-form input, .contact-form textarea, .contact-form button {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.success-message {
+    color: green;
+    padding: 10px;
+    background-color: #e6ffe6;
+    border: 1px solid #a3d9a3;
+    margin-bottom: 20px;
+}
+footer {
+    background: #a39595;
+    color: rgb(31, 27, 27);
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+.social-links a {
+    color: rgb(31, 27, 27);
+    margin: 0 10px;
+}
+
+/* Target the main content area with the background image */
+.main-content-container {
+    /* Set a minimum height so the image isn't too squished */
+    height: 100vh;
+    min-height: 400px; /* Adjust this value to make the section taller */
+    
+    /* Center the content vertically and horizontally */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    /* Add padding for spacing */
+    padding: 20px; 
+    
+    /* Set the text color to white for contrast */
+    color: white; 
+    
+    /* Make this container the reference point for the overlay */
+    position: relative; 
+    
+    /* Background Image Properties */
+    background-image: url('images/shopping-backgrounds.jpg'); /* UPDATE YOUR FILE PATH HERE */
+    background-repeat: no-repeat;
+    background-size: contain; /* Ensures the image covers the container */
+    background-position: center center; /* Position the image nicely */
+}
+
+/* ADD A SEMI-TRANSPARENT OVERLAY for better text contrast */
+.main-content-container::before {
+    content: ""; /* Required for pseudo-elements */
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    
+    /* Black with 40% transparency */
+    background-color: rgba(0, 0, 0, 0.4); 
+    
+    /* Put the overlay *under* the text */
+    z-index: 1; 
+}
+
+/* Ensure the text and buttons are on top of the overlay */
+.main-content-container h1, 
+.main-content-container p,
+.main-content-container a {
+    position: relative; /* Must be relative to obey z-index */
+    z-index: 2; /* Higher than the overlay's z-index (1) */
+}
